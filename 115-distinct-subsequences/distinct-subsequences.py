@@ -18,24 +18,47 @@ class Solution:
 
         # return solveRec(s,t,0,0)
 
-        def solveMem(s,t,i,j,dp):
+        # def solveMem(s,t,i,j,dp):
 
-            if j == n:
+        #     if j == n:
+        #         return 1
+        #     if i == m:
+        #         return 0
+
+        #     if dp[i][j] != None:
+        #         return dp[i][j]
+
+        #     if s[i] == t[j]:
+        #         dp[i][j] = solveMem(s,t,i+1,j+1,dp) + solveMem(s,t,i+1,j,dp)
+
+        #     else:
+        #         dp[i][j] =  solveMem(s,t,i+1,j,dp)
+
+        #     return dp[i][j]
+        
+
+        # dp = [[None] * (n+1) for _ in range(m+1)]
+        # return solveMem(s,t,0,0,dp)
+
+
+        def solveKS01(s,t,m,n,dp):
+
+            if n==0:
                 return 1
-            if i == m:
+            if m==0:
                 return 0
 
-            if dp[i][j] != None:
-                return dp[i][j]
+            if dp[m][n] is not  None:
+                return dp[m][n]
 
-            if s[i] == t[j]:
-                dp[i][j] = solveMem(s,t,i+1,j+1,dp) + solveMem(s,t,i+1,j,dp)
+            if s[m-1] == t[n-1]:
+                dp[m][n] = solveKS01(s,t,m-1,n-1,dp) + solveKS01(s,t,m-1,n,dp)
 
             else:
-                dp[i][j] =  solveMem(s,t,i+1,j,dp)
+                dp[m][n] =  solveKS01(s,t,m-1,n,dp)
 
-            return dp[i][j]
+            return dp[m][n]
         
 
         dp = [[None] * (n+1) for _ in range(m+1)]
-        return solveMem(s,t,0,0,dp)
+        return solveKS01(s,t,m,n,dp)

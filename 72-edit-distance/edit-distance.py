@@ -1,0 +1,51 @@
+class Solution:
+    def minDistance(self, word1: str, word2: str) -> int:
+        m=len(word1)
+        n=len(word2)
+
+        # def solveRec(s1,s2,i,j):
+        #     if i == m:
+        #         return n-j
+
+        #     elif j == n:
+        #         return m-i
+            
+        #     elif s1[i] == s2[j]:
+        #         return solveRec(s1,s2,i+1,j+1)
+
+        #     insert = 1 + solveRec(s1,s2,i,j+1)
+        #     delete = 1 + solveRec(s1,s2,i+1,j)
+        #     replace = 1 + solveRec(s1,s2,i+1,j+1)
+
+
+        #     return min({insert,delete,replace})
+
+
+
+        # return solveRec(word1,word2,0,0)
+
+        def solveMem(s1,s2,i,j,dp):
+            if i == m:
+                return n-j
+
+            elif j == n:
+                return m-i
+
+            if dp[i][j] != -1:
+                return dp[i][j]
+            
+            elif s1[i] == s2[j]:
+                dp[i][j] =  solveMem(s1,s2,i+1,j+1,dp)
+                return dp[i][j]
+
+            insert = 1 + solveMem(s1,s2,i,j+1,dp)
+            delete = 1 + solveMem(s1,s2,i+1,j,dp)
+            replace = 1 + solveMem(s1,s2,i+1,j+1,dp)
+
+
+            dp[i][j] =  min({insert,delete,replace})
+            return dp[i][j]
+
+
+        dp = [[-1]*(n+1) for _ in range(m+1)]
+        return solveMem(word1,word2,0,0,dp)

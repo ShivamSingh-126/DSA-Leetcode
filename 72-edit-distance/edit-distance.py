@@ -25,22 +25,22 @@ class Solution:
         # return solveRec(word1,word2,0,0)
 
         def solveMem(s1,s2,i,j,dp):
-            if i == m:
-                return n-j
+            if i == 0:
+                return j
 
-            elif j == n:
-                return m-i
+            elif j == 0:
+                return i
 
             if dp[i][j] != -1:
                 return dp[i][j]
             
-            elif s1[i] == s2[j]:
-                dp[i][j] =  solveMem(s1,s2,i+1,j+1,dp)
+            elif s1[i-1] == s2[j-1]:
+                dp[i][j] =  solveMem(s1,s2,i-1,j-1,dp)
                 return dp[i][j]
 
-            insert = 1 + solveMem(s1,s2,i,j+1,dp)
-            delete = 1 + solveMem(s1,s2,i+1,j,dp)
-            replace = 1 + solveMem(s1,s2,i+1,j+1,dp)
+            insert = 1 + solveMem(s1,s2,i,j-1,dp)
+            delete = 1 + solveMem(s1,s2,i-1,j,dp)
+            replace = 1 + solveMem(s1,s2,i-1,j-1,dp)
 
 
             dp[i][j] =  min({insert,delete,replace})
@@ -48,4 +48,4 @@ class Solution:
 
 
         dp = [[-1]*(n+1) for _ in range(m+1)]
-        return solveMem(word1,word2,0,0,dp)
+        return solveMem(word1,word2,m,n,dp)

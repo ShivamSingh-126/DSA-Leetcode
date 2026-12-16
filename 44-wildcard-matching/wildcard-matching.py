@@ -47,14 +47,12 @@ class Solution:
             if dp[i][j] != -1:
                 return dp[i][j]
 
-            if s[i] == p[j]:
-                dp[i][j] = solveMem(i - 1, j - 1, s, p, dp)
-
-            elif p[j] == "?":
+            if s[i] == p[j] or p[j] == "?":
                 dp[i][j] = solveMem(i - 1, j - 1, s, p, dp)
 
             elif p[j] == "*":
                 dp[i][j] = solveMem(i - 1, j, s, p, dp) or solveMem(i, j - 1, s, p, dp)
+
             else:
                 dp[i][j] = False
 
